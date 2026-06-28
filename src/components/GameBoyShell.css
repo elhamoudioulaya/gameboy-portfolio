@@ -1,0 +1,212 @@
+.gb-console {
+  position: relative;
+  width: min(380px, 92vw);
+  background: var(--shell);
+  border-radius: 18px 18px 48px 18px;
+  padding: 22px 22px 28px;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.25),
+    inset 0 -6px 14px rgba(0, 0, 0, 0.15),
+    0 18px 40px rgba(0, 0, 0, 0.5);
+  font-family: var(--font-mono);
+}
+
+/* power LED row */
+.gb-top-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 6px;
+  margin-bottom: 10px;
+}
+
+.gb-power-led {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #4a1414;
+  box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.6);
+}
+
+.gb-power-led.on {
+  background: var(--accent-red);
+  box-shadow: 0 0 6px 2px rgba(220, 60, 60, 0.7);
+}
+
+.gb-power-label {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--shell-darker);
+}
+
+/* screen frame */
+.gb-screen-frame {
+  background: var(--shell-darker);
+  border-radius: 6px;
+  padding: 16px 16px 22px;
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.5);
+}
+
+.gb-screen-bezel {
+  background: #8b9560;
+  border-radius: 4px;
+  padding: 8px 10px 12px;
+}
+
+.gb-brand {
+  display: block;
+  font-family: var(--font-pixel);
+  font-size: 7px;
+  color: var(--gb-darkest);
+  opacity: 0.65;
+  margin-bottom: 6px;
+  letter-spacing: 0.5px;
+}
+
+.gb-screen {
+  position: relative;
+  background: var(--gb-lightest);
+  aspect-ratio: 10 / 9;
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 2px rgba(15, 56, 15, 0.25);
+}
+
+/* scanline / dither overlay — the signature texture */
+.gb-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(15, 56, 15, 0.08) 0px,
+    rgba(15, 56, 15, 0.08) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  mix-blend-mode: multiply;
+}
+
+.gb-logo-row {
+  text-align: center;
+  margin: 12px 0 18px;
+}
+
+.gb-logo {
+  font-family: var(--font-pixel);
+  font-size: 13px;
+  color: #3a4a6b;
+  letter-spacing: 1px;
+}
+
+/* controls */
+.gb-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+}
+
+.gb-dpad {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  display: grid;
+  grid-template-columns: 28px 28px 28px;
+  grid-template-rows: 28px 28px 28px;
+}
+
+.dpad-btn {
+  background: #2b2b28;
+  border: none;
+  color: #888;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1), 0 2px 2px rgba(0, 0, 0, 0.4);
+}
+
+.dpad-btn:active {
+  filter: brightness(0.85);
+}
+
+.dpad-up { grid-column: 2; grid-row: 1; border-radius: 4px 4px 0 0; }
+.dpad-left { grid-column: 1; grid-row: 2; border-radius: 4px 0 0 4px; }
+.dpad-center { grid-column: 2; grid-row: 2; background: #2b2b28; box-shadow: inset 0 1px 1px rgba(255,255,255,0.1); }
+.dpad-right { grid-column: 3; grid-row: 2; border-radius: 0 4px 4px 0; }
+.dpad-down { grid-column: 2; grid-row: 3; border-radius: 0 0 4px 4px; }
+
+.gb-ab-buttons {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transform: rotate(-18deg);
+}
+
+.ab-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: var(--accent-red);
+  color: #2a0a0a;
+  font-family: var(--font-pixel);
+  font-size: 13px;
+  box-shadow: inset 0 2px 2px rgba(255, 255, 255, 0.25), inset 0 -3px 4px rgba(0, 0, 0, 0.3),
+    0 3px 3px rgba(0, 0, 0, 0.4);
+}
+
+.ab-btn:active {
+  filter: brightness(0.9);
+  transform: translateY(1px);
+}
+
+.btn-b {
+  margin-top: 16px;
+}
+
+.gb-meta-row {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 22px;
+  transform: rotate(-18deg);
+}
+
+.meta-btn {
+  background: var(--shell-dark);
+  border: none;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 7px;
+  letter-spacing: 0.5px;
+  color: #444;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.3), 0 2px 2px rgba(0, 0, 0, 0.3);
+}
+
+.gb-speaker {
+  position: absolute;
+  right: 18px;
+  bottom: 16px;
+  display: grid;
+  grid-template-columns: repeat(2, 6px);
+  grid-auto-rows: 6px;
+  gap: 6px;
+  transform: rotate(-18deg);
+}
+
+.speaker-hole {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--shell-darker);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.4);
+}
+
+@media (max-width: 420px) {
+  .gb-console {
+    padding: 16px 16px 20px;
+  }
+}

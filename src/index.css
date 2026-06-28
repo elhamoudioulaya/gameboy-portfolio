@@ -1,0 +1,65 @@
+:root {
+  /* classic DMG LCD greens, darkest to lightest */
+  --gb-darkest: #0f380f;
+  --gb-dark: #306230;
+  --gb-light: #8bac0f;
+  --gb-lightest: #9bbc0f;
+
+  /* console shell plastic */
+  --shell: #c4c4ac;
+  --shell-dark: #9a9a86;
+  --shell-darker: #6f6f5e;
+
+  /* buttons / accents */
+  --accent-red: #861a1a;
+  --accent-red-dark: #5e1212;
+
+  --font-pixel: 'Press Start 2P', monospace;
+  --font-mono: 'VT323', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: #2b2b24;
+  background-image: radial-gradient(circle at 50% 0%, #3a3a30 0%, #1d1d18 100%);
+  color: var(--gb-darkest);
+  font-family: var(--font-mono);
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+/* visible keyboard focus, accessibility floor */
+button:focus-visible,
+a:focus-visible {
+  outline: 2px dashed var(--gb-lightest);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
