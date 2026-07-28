@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import './App.css'
 import GameBoyShell from './components/GameBoyShell'
 import BootScreen from './components/screens/BootScreen'
@@ -19,6 +19,7 @@ function App() {
   const [projectIndex, setProjectIndex] = useState(0)
   const [viewingProjectDetail, setViewingProjectDetail] = useState(false)
   const [cartridgeLoading, setCartridgeLoading] = useState(false)
+  const cartridgeTimer = useRef<number | null>(null)
 
   const goToMenuTarget = useCallback((index: number) => {
     const target = MENU_ITEMS[index]
@@ -51,7 +52,8 @@ function App() {
       goToMenuTarget(menuIndex)
     } else if (scene === 'projects' && !viewingProjectDetail && !cartridgeLoading) {
       setCartridgeLoading(true)
-      setTimeout(() => {
+      cartridgeTimer.current = window.setTimeout(() => {
+        cartridgeTimer.current = null
         setCartridgeLoading(false)
         setViewingProjectDetail(true)
       }, 750)
@@ -67,6 +69,19 @@ function App() {
       setScene('menu')
     }
   }, [scene, viewingProjectDetail])
+
+  // Leaving PROJECTS while a cartridge is still loading has to cancel the pending
+  // timer. Otherwise it fires against whatever scene came next and latches the
+  // detail view open, so returning to PROJECTS skips the list entirely.
+  useEffect(() => {
+    if (scene === 'projects') return
+    if (cartridgeTimer.current !== null) {
+      clearTimeout(cartridgeTimer.current)
+      cartridgeTimer.current = null
+    }
+    setCartridgeLoading(false)
+    setViewingProjectDetail(false)
+  }, [scene])
 
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
