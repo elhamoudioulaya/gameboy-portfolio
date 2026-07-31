@@ -72,15 +72,19 @@ function App() {
     function onKeyDown(e: KeyboardEvent) {
       switch (e.key) {
         case 'ArrowUp':
+          e.preventDefault()
           handleDpad('up')
           break
         case 'ArrowDown':
+          e.preventDefault()
           handleDpad('down')
           break
         case 'ArrowLeft':
+          e.preventDefault()
           handleDpad('left')
           break
         case 'ArrowRight':
+          e.preventDefault()
           handleDpad('right')
           break
         case 'Enter':
